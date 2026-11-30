@@ -1,0 +1,18 @@
+NaiwaEater（奶蛙吃文件）
+Copyright 2026 capriceyh
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+--------------------------------------------------------------------------
+关于素材（不在上述许可范围内）
+
+assets/ 与 src/renderer/img/ 下的角色形象素材抓自公开表情包站点，
+属于网友对「奶龙」IP 的 AI 二创迷因「奶蛙」，无官方授权。
+
+这些图片不在 Apache-2.0 的授权范围内，仅作个人桌面使用，
+请勿商用、请勿二次分发。如需复用代码，请自行替换角色素材。
+
+Character artwork in assets/ and src/renderer/img/ is third-party fan-made
+content collected from public meme sites, and is NOT covered by the
+Apache License, Version 2.0. Personal use only; do not redistribute.
