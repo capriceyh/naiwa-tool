@@ -1,0 +1,124 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  background: #FFFDF6;
+  border: 1px solid #E5D9B4;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(74, 56, 12, .16), 0 2px 6px rgba(74, 56, 12, .08);
+  animation: pop .22s cubic-bezier(.2, 1.4, .5, 1) both;
+}
+
+@keyframes pop {
+  0% { transform: scale(.92) translateY(6px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.tail {
+  position: absolute;
+  left: 66%;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  background: #FFFDF6;
+  border-right: 1px solid #E5D9B4;
+  border-bottom: 1px solid #E5D9B4;
+  transform: rotate(45deg);
+}
+
+.ask {
+  margin: 0 0 3px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #292D35;
+}
+
+#fname {
+  font-weight: 600;
+  color: #8A5A00;
+  word-break: break-all;
+}
+
+.sub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8D8878;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn {
+  height: 28px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .08s ease, background .15s ease;
+}
+
+.btn:active { transform: scale(.96); }
+
+.ghost {
+  background: transparent;
+  border-color: #DCD3B8;
+  color: #6B6455;
+}
+
+.ghost:hover { background: #F3EDDC; }
+
+.primary {
+  background: #F2CB55;
+  color: #4A3200;
+  font-weight: 600;
+  box-shadow: 0 2px 0 #D9AE3B;
+}
+
+.primary:hover { background: #F7D66E; }
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #F0E7CD;
+}
+
+#bar {
+  height: 100%;
+  width: 100%;
+  background: #E9BE39;
+  transform-origin: left center;
+}

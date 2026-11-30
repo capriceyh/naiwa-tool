@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>奶蛙</title>
+<link rel="stylesheet" href="pet.css" />
+</head>
+<body data-state="idle" data-dir="right">
+  <div id="pos">
+    <div id="dropRing"></div>
+
+    <div class="shadow"></div>
+
+    <div class="stage">
+      <div class="anim a-idle"></div>
+      <div class="anim a-walk-r"></div>
+      <div class="anim a-walk-l"></div>
+      <div class="anim a-wave"></div>
+      <div class="anim a-laugh"></div>
+      <div class="anim a-squat"></div>
+      <img class="anim f-deny" src="img/failed.png" alt="" draggable="false" />
+    </div>
+  </div>
+
+  <svg id="pointer" viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M36 20 L14 8.5 L18.5 20 L14 31.5 Z" />
+  </svg>
+
+  <div id="fileGhost">
+    <div class="ghost-icon"><img id="fileIcon" alt="" /></div>
+    <div class="ghost-name" id="fileName"></div>
+  </div>
+
+  <script src="pet.js"></script>
+</body>
+</html>

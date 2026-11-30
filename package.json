@@ -1,0 +1,24 @@
+{
+  "name": "naiwa-eater",
+  "version": "1.0.0",
+  "description": "一只会在你删文件时跑过来吞掉文件的 Windows 桌面宠物 · 只送回收站，永远可还原",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "node tools/pack.js",
+    "shot": "electron tools/shot-state.js",
+    "preview": "electron tools/preview.js"
+  },
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "windows",
+    "recycle-bin",
+    "trash"
+  ],
+  "author": "capriceyh",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

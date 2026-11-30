@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 运行日志
+*.log
+
+# 离屏渲染 / 调试用的临时图（tools/shot-*.js 的产物）
+_*.png
+_*.bmp
+_*.html
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
