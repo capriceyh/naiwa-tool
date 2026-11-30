@@ -5,7 +5,16 @@ const path = require('path')
 const fs = require('fs')
 const shellMenu = require('./shell-menu')
 
-const LOG_FILE = path.join(__dirname, '..', 'naiwa.log')
+// 打包后 app 目录被塞进只读的 asar，日志只能写到 userData；开发时留在项目根方便看
+const LOG_FILE = (() => {
+  try {
+    return app.isPackaged
+      ? path.join(app.getPath('userData'), 'naiwa.log')
+      : path.join(__dirname, '..', 'naiwa.log')
+  } catch (_) {
+    return path.join(__dirname, '..', 'naiwa.log')
+  }
+})()
 let logStarted = false
 
 function log(...args) {
@@ -14,6 +23,7 @@ function log(...args) {
   try {
     if (!logStarted) {
       logStarted = true
+      fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true })
       fs.writeFileSync(LOG_FILE, `${line}\n`)
     } else {
       fs.appendFileSync(LOG_FILE, line + '\n')

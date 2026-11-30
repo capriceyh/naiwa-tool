@@ -12,22 +12,38 @@
 
 ## 快速开始
 
-### 用打包好的程序
+### 用安装包（推荐）
+
+```
+release/NaiwaEater-1.0.0-setup.exe
+```
+
+双击安装，装到当前用户目录（`%LOCALAPPDATA%\Programs\NaiwaEater`），**不需要管理员权限**，也不写系统级注册表。会建好开始菜单项和桌面快捷方式，并在「设置 → 应用」里登记卸载项。
+
+卸载时会自动清掉它写进 HKCU 的右键菜单和「发送到」快捷方式，不会留下指向空文件的死入口。
+
+> 安装包没有代码签名，首次运行 Windows 可能弹「已保护你的电脑」，点 **更多信息 → 仍要运行** 即可。
+
+### 用绿色免安装版
 
 ```
 dist/NaiwaEater-build/NaiwaEater.exe
 ```
 
-绿色免安装，双击就能跑，首次启动会自动装好右键入口。首次运行时 Windows 可能弹「已保护你的电脑」，点 **更多信息 → 仍要运行** 即可 —— exe 没有代码签名，这是正常现象。
+解压即用，首次启动会自动装好右键入口。
+
+> ⚠️ **别把 `NaiwaEater.exe` 从目录里单独拷出去**。它是改名后的 `electron.exe`，只是加载器，启动时需要在同级目录找到 `icudtl.dat`、`*.pak`、`locales/`、`resources/` 和几个 DLL。缺了会瞬间退出，日志里是 `Invalid file descriptor to ICU data received`。要分发就整个目录压成 zip。
 
 ### 从源码跑
 
 ```bash
 npm install
-npm start          # 开发模式
-npm run pack       # 打包成 dist/NaiwaEater-build/
-npm run shot       # 离屏渲染各状态到 _state-*.png，用来验证动画
-npm run preview    # 重新生成 docs/preview.png
+npm start            # 开发模式
+npm run pack         # 绿色版：打包成 dist/NaiwaEater-build/
+npm run installer    # 安装包：electron-builder 产出 release/*-setup.exe
+npm run icon         # 由待机帧重新生成 build/icon.png
+npm run shot         # 离屏渲染各状态到 _state-*.png，用来验证动画
+npm run preview      # 重新生成 docs/preview.png
 ```
 
 > 如果当前 shell 里带着 `ELECTRON_RUN_AS_NODE=1`（部分 IDE / 终端管理器会注入），Electron 会被当成 Node 运行，窗口不会出现。启动前先 `unset ELECTRON_RUN_AS_NODE`。
@@ -111,8 +127,12 @@ src/
     img/                 运行时条带图（打包只需要这一层）
 assets/
   source/                素材来源：原始表情包 + 8×9 源精灵表
+build/
+  icon.png               应用图标（tools/make-icon.js 生成，打包时转 ico）
+  installer.nsh          卸载钩子：清 HKCU 右键菜单 + SendTo 快捷方式
 docs/
   preview.png            README 效果图（tools/preview.js 生成）
+release/                 electron-builder 产物（安装包）
 tools/                   素材与打包工具，见下
 ```
 
@@ -148,6 +168,20 @@ npx electron tools/slice-sheet.js
 - **取文件路径**：Electron 32+ 已移除 `File.path`，必须走 `webUtils.getPathForFile`。
 - **托盘常驻**：`window-all-closed` 里不退出，否则关掉窗口进程就没了；打包版没有控制台，崩溃统一写进 `naiwa.log`，不然是「无声」的。
 - **多显示器 / 高 DPI**：所有坐标都夹在当前显示器 `workArea` 内，并按 `scaleFactor` 处理。
+- **打包后日志位置**：asar 里的 `app` 目录是只读的，日志不能写在程序目录，`app.isPackaged` 时改写到 `userData/naiwa.log`（即 `%APPDATA%\NaiwaEater\naiwa.log`）。
+
+## 打安装包
+
+```bash
+npm run installer
+```
+
+几条踩过的坑，改配置前先看一眼：
+
+- **复用本地 Electron**：默认会去 GitHub 下 Electron 二进制，被墙或内网会一直挂着。`-c.electronDist=node_modules/electron/dist` 直接复用已装的 Electron，零下载。
+- **工具链镜像**：`winCodeSign` / `nsis` / `7zip` 从 GitHub Releases 拉，国内同样会卡。设 `ELECTRON_BUILDER_BINARIES_MIRROR=https://cdn.npmmirror.com/binaries/electron-builder-binaries/` 走国内镜像（Node 不认 `HTTP_PROXY`，所以**设代理环境变量没用**）。
+- **`installerIcon` 只能是 `.ico`**：给 PNG 会报 `invalid icon file`，接着连锁报 `Error in macro MUI_INTERFACE`，看着像 NSIS 坏了，其实只是图标格式。现在不指定，让 electron-builder 用 `win.icon` 自动转好的 ico。
+- **输出目录别放被监听的路径**：`app.asar` 刚写完可能被文件监听/杀软短暂锁住，导致下次构建 `EBUSY: resource busy or locked`。换 `directories.output` 到工作区外即可。
 
 ## 已知限制
 

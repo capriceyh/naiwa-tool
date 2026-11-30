@@ -7,7 +7,9 @@
     "start": "electron .",
     "pack": "node tools/pack.js",
     "shot": "electron tools/shot-state.js",
-    "preview": "electron tools/preview.js"
+    "preview": "electron tools/preview.js",
+    "icon": "electron tools/make-icon.js",
+    "installer": "electron-builder --win nsis -c.electronDist=node_modules/electron/dist"
   },
   "keywords": [
     "electron",
@@ -19,6 +21,46 @@
   "author": "capriceyh",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^45.5.0"
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.naiwa.eater",
+    "productName": "NaiwaEater",
+    "copyright": "Copyright © 2026 capriceyh",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.log"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "NaiwaEater-${version}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "奶蛙吃文件",
+      "uninstallDisplayName": "奶蛙吃文件 NaiwaEater",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "license": "LICENSE"
+    }
   }
 }
